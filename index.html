@@ -3,16 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Pizza Bros.</title>
+<meta name="description" content="Pizza Bros. — A Studio Ghibli-inspired 3D Three.js browser platformer across sunlit meadows and twilight sky fortresses.">
+<title>Pizza Bros. — 3D Meadow Adventure</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="stage">
-    <canvas id="game" width="960" height="540"></canvas>
-  </div>
-  <footer id="footer">
-    Arrows move+run &middot; WASD move &middot; Shift/X run &middot; Z/Space/Up jump &middot; P pause &middot; M mute &middot; R restart &middot; Esc quit &middot; Enter start
-  </footer>
+  <main id="viewport">
+    <div id="stage" aria-label="Pizza Bros. 3D game canvas"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- In-game Studio Ghibli parchment HUD -->
+    <header id="hud" class="hud is-hidden" aria-label="Game status">
+      <div class="hud-cluster hud-stats">
+        <div class="hud-pill">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">000000</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Coins</span>
+          <span class="hud-value" id="hud-coins">0</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Lives</span>
+          <span class="hud-value" id="hud-lives">3</span>
+        </div>
+      </div>
+
+      <div class="hud-plaque">
+        <span class="hud-act" id="hud-act">Act I</span>
+        <span class="hud-level-name" id="hud-level">Pepperoni Plains</span>
+      </div>
+
+      <div class="hud-cluster hud-right">
+        <div class="hud-pill hud-time-pill">
+          <span class="hud-label">Time</span>
+          <span class="hud-value" id="hud-timer">300</span>
+        </div>
+        <button type="button" class="hud-action" id="btn-mute" aria-pressed="false" title="Toggle music & sound (M)">Sound</button>
+        <button type="button" class="hud-action" id="btn-pause" title="Pause game (P)">Pause</button>
+      </div>
+    </header>
+
+    <!-- Level Clear Toast -->
+    <div id="banner-clear" class="clear-banner" aria-live="polite">
+      <span class="clear-kicker">Stage Complete</span>
+      <span class="clear-title">Arriving at the Bakery</span>
+    </div>
+
+    <!-- Title Screen Overlay (floats over live 3D Ghibli meadow) -->
+    <section id="overlay-title" class="overlay overlay-title is-visible" aria-label="Title screen">
+      <div class="title-card">
+        <p class="title-eyebrow">A Sunlit Three.js Adventure</p>
+        <h1 class="title-heading">Pizza Bros.</h1>
+        <p class="title-subtitle">Cross the windswept meadows of Pepperoni Plains and the golden-hour towers of Four Cheese Fortress.</p>
+        <div class="act-picker" role="group" aria-label="Choose starting act">
+          <button type="button" class="act-pill is-active" id="btn-act-1" data-act="0">Act I &middot; Pepperoni Plains</button>
+          <button type="button" class="act-pill" id="btn-act-2" data-act="1">Act II &middot; Four Cheese Fortress</button>
+        </div>
+        <div class="title-actions">
+          <button type="button" class="btn-primary" id="btn-start">Begin Adventure</button>
+        </div>
+        <p class="title-hint">Press <kbd>Enter</kbd> to start &middot; Arrows / WASD to move &middot; <kbd>Space</kbd> / <kbd>Z</kbd> to jump</p>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="overlay-pause" class="overlay overlay-modal" aria-label="Paused">
+      <div class="storybook-card">
+        <p class="card-kicker">Taking a Breather</p>
+        <h2 class="card-heading">Paused</h2>
+        <div class="card-actions">
+          <button type="button" class="btn-primary" id="btn-resume">Resume</button>
+          <button type="button" class="btn-secondary" id="btn-restart">Restart Stage</button>
+          <button type="button" class="btn-ghost" id="btn-quit">End Run</button>
+        </div>
+        <p class="card-hint">Press <kbd>P</kbd> to resume &middot; <kbd>R</kbd> to restart &middot; <kbd>Esc</kbd> to quit</p>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="overlay-gameover" class="overlay overlay-modal" aria-label="Game Over">
+      <div class="storybook-card">
+        <p class="card-kicker">The Oven Cools</p>
+        <h2 class="card-heading card-heading-danger">Journey Ended</h2>
+        <p class="card-score">Final Score <strong id="gameover-score">000000</strong></p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary" id="btn-retry">Try Again</button>
+        </div>
+        <p class="card-hint">Press <kbd>Enter</kbd> to begin anew</p>
+      </div>
+    </section>
+
+    <!-- Victory Overlay -->
+    <section id="overlay-win" class="overlay overlay-modal" aria-label="Victory">
+      <div class="storybook-card storybook-card-win">
+        <p class="card-kicker">Warm Hearth Restored</p>
+        <h2 class="card-heading card-heading-gold">You Saved the Pizzeria!</h2>
+        <p class="card-body">Fresh bread and stone-baked pies fill the valley air once more.</p>
+        <p class="card-score">Final Score <strong id="win-score">000000</strong></p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary" id="btn-win-replay">Play Again</button>
+          <button type="button" class="btn-secondary" id="btn-win-title">Title Meadow</button>
+        </div>
+        <p class="card-hint">Press <kbd>Enter</kbd> to return to the title</p>
+      </div>
+    </section>
+
+    <footer id="footer">
+      Arrows move+run &middot; WASD move &middot; Shift/X run &middot; Z/Space/Up jump &middot; P pause &middot; M mute &middot; R restart &middot; Esc quit
+    </footer>
+  </main>
 
   <div id="touch-controls" aria-hidden="true">
     <div class="tc-top-bar">
@@ -30,12 +130,14 @@
     </div>
   </div>
 
+  <script src="js/vendor/three.min.js"></script>
   <script src="js/constants.js"></script>
   <script src="js/input.js"></script>
   <script src="js/audio.js"></script>
-  <script src="js/sprites.js"></script>
   <script src="js/level.js"></script>
   <script src="js/entities.js"></script>
+  <script src="js/textures3d.js"></script>
+  <script src="js/renderer3d.js"></script>
   <script src="js/game.js"></script>
   <script src="js/touch.js"></script>
   <script src="js/main.js"></script>

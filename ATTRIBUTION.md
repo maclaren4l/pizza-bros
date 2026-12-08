@@ -89,3 +89,11 @@ The following packs were used:
 
 **Sources:**
 - OpenGameArt.org: https://opengameart.org
+
+## 3D Rendering Library
+
+### Three.js (r160)
+- **File:** `js/vendor/three.min.js`
+- **Source:** https://github.com/mrdoob/three.js
+- **License:** MIT License (Copyright © 2010–2023 three.js authors)
+

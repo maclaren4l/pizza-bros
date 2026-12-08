@@ -1,49 +1,508 @@
+/* Pizza Bros. -- Studio Ghibli Storybook & 3D Viewport Styling */
+:root {
+  --ink: #3c281b;
+  --ink-soft: #6c503c;
+  --parchment: rgba(252, 246, 232, 0.88);
+  --parchment-solid: #fbf4e4;
+  --parchment-border: rgba(114, 78, 46, 0.28);
+  --terracotta: #c85236;
+  --terracotta-deep: #a53d25;
+  --meadow: #4c864e;
+  --gold: #c98c24;
+  --cream-text: #fff9eb;
+  --shadow-warm: 0 12px 32px rgba(48, 30, 18, 0.22);
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-ui: 'Trebuchet MS', 'Gill Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
-  background: #0a0a12;
   overflow: hidden;
-  font-family: 'Courier New', monospace;
+  background: #87cde8;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 #stage {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: calc(100% - 28px);
+  height: 100%;
+}
+
+#game-webgl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft painterly film vignette around the 3D scene */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 250, 236, 0) 64%,
+    rgba(42, 32, 24, 0.20) 100%
+  );
+  z-index: 2;
+}
+
+/* =====================================================================
+   IN-GAME HUD (Warm Storybook Parchment Pills)
+   ===================================================================== */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 0 calc(18px + env(safe-area-inset-left));
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hud.is-hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-pill,
+.hud-plaque,
+.hud-action {
+  background: var(--parchment);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--parchment-border);
+  box-shadow: 0 4px 14px rgba(48, 30, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.hud-pill {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 12px 6px;
+  border-radius: 12px;
+  min-width: 66px;
+}
+
+.hud-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.hud-plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 18px 7px;
+  border-radius: 999px;
+}
+
+.hud-act {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.hud-level-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+}
+
+.hud-action {
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hud-action:hover {
+  background: var(--parchment-solid);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(48, 30, 18, 0.18);
+}
+
+.hud-action:active {
+  transform: translateY(0);
+}
+
+/* =====================================================================
+   LEVEL CLEAR BANNER
+   ===================================================================== */
+.clear-banner {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 28px;
+  border-radius: 16px;
+  background: var(--parchment);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--parchment-border);
+  box-shadow: var(--shadow-warm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.clear-banner.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.clear-kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--meadow);
+  font-weight: 700;
+}
+
+.clear-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* =====================================================================
+   OVERLAYS (Title, Pause, Game Over, Victory)
+   ===================================================================== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a12;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 
-#game {
-  display: block;
-  background: #5c94fc;
-  image-rendering: pixelated;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: crisp-edges;
-  box-shadow: 0 0 0 4px #000, 0 0 24px rgba(0,0,0,0.6);
-  /* On-screen size is set by fitCanvas() in main.js to a whole-number device-
-     pixel multiple of the 960x540 backing store, so the browser never
-     fractionally resamples the canvas (which caused scroll jitter on Retina). */
+.overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-#footer {
-  height: 28px;
-  line-height: 28px;
+/* Title floats gracefully over the upper-center sunlit sky so the meadow & hero shine below */
+.overlay-title {
+  align-items: flex-start;
+  padding-top: min(10vh, 72px);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 250, 238, 0.20) 0%,
+    rgba(255, 250, 238, 0) 48%,
+    rgba(42, 30, 18, 0.14) 100%
+  );
+}
+
+.title-card {
   text-align: center;
-  color: #999;
-  background: #0a0a12;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  border-top: 1px solid #222;
+  max-width: 520px;
+  padding: 28px 36px 26px;
+  border-radius: 22px;
+  background: rgba(252, 246, 232, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(114, 78, 46, 0.28);
+  box-shadow: 0 20px 50px rgba(48, 30, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Touch controls: hidden by default, shown only when touch.js detects a
-   touch-capable device (adds .touch-device to <html>). Kept as a fixed
-   full-viewport overlay so the buttons track the screen edges regardless of
-   how fitCanvas() has sized the canvas. */
+.title-eyebrow,
+.card-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.title-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6.2vw, 62px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgba(255, 248, 226, 0.85);
+}
+
+.title-subtitle {
+  margin: 12px auto 16px;
+  max-width: 400px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.act-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.act-pill {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--ink-soft);
+  background: rgba(255, 252, 244, 0.65);
+  border: 1.5px solid rgba(114, 78, 46, 0.24);
+  transition: all 0.16s ease;
+}
+
+.act-pill:hover {
+  color: var(--ink);
+  background: rgba(255, 252, 244, 0.92);
+}
+
+.act-pill.is-active {
+  color: var(--ink);
+  background: #fff8e4;
+  border-color: var(--terracotta);
+  box-shadow: 0 3px 10px rgba(168, 58, 32, 0.16);
+}
+
+.title-actions,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.title-hint,
+.card-hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.2px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 252, 244, 0.9);
+  border: 1px solid rgba(114, 78, 46, 0.34);
+  border-radius: 5px;
+  box-shadow: 0 1px 0 rgba(114, 78, 46, 0.22);
+}
+
+/* Modal overlays (Pause / Game Over / Win) */
+.overlay-modal {
+  background: rgba(34, 24, 18, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.storybook-card {
+  text-align: center;
+  width: 100%;
+  max-width: 410px;
+  padding: 28px 30px 24px;
+  border-radius: 22px;
+  background: rgba(252, 246, 232, 0.94);
+  border: 1.5px solid rgba(114, 78, 46, 0.32);
+  box-shadow: 0 22px 54px rgba(34, 20, 12, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.card-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.card-heading-danger {
+  color: var(--terracotta-deep);
+}
+
+.card-heading-gold {
+  color: #9e6510;
+}
+
+.card-body {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.card-score {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.card-score strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Tactile Warm Storybook Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  cursor: pointer;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 12px 26px;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-primary {
+  border: 1.5px solid #8f311b;
+  background: linear-gradient(180deg, #d76042 0%, #bf462b 100%);
+  color: var(--cream-text);
+  box-shadow: 0 6px 18px rgba(168, 58, 32, 0.30), inset 0 1px 0 rgba(255, 232, 212, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(168, 58, 32, 0.38), inset 0 1px 0 rgba(255, 232, 212, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--parchment-border);
+  background: var(--parchment-solid);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(48, 30, 18, 0.12);
+}
+
+.btn-secondary:hover {
+  background: #fffdf6;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 10px 18px;
+}
+
+.btn-ghost:hover {
+  color: var(--terracotta-deep);
+  background: rgba(200, 82, 54, 0.08);
+}
+
+/* Subtle bottom controls strip */
+#footer {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(252, 246, 232, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(114, 78, 46, 0.22);
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.webgl-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 32px;
+  text-align: center;
+  background: var(--parchment-solid);
+  color: var(--ink);
+}
+
+/* =====================================================================
+   TOUCH CONTROLS (Harmonized Warm Cream Glass)
+   ===================================================================== */
 #touch-controls {
   display: none;
 }
@@ -71,16 +530,19 @@ html.touch-device #touch-controls {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-family: 'Courier New', monospace;
-  font-weight: bold;
+  border: 2px solid rgba(255, 248, 232, 0.75);
+  background: rgba(60, 40, 27, 0.34);
+  backdrop-filter: blur(6px);
+  color: var(--cream-text);
+  font-family: var(--font-ui);
+  font-weight: 700;
   line-height: 1;
+  box-shadow: 0 4px 12px rgba(34, 20, 12, 0.22);
 }
 
 .tc-btn.tc-active {
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(200, 82, 54, 0.72);
+  transform: scale(0.95);
 }
 
 .tc-dpad {
@@ -131,4 +593,30 @@ html.touch-device #touch-controls {
   width: 34px;
   height: 34px;
   font-size: 13px;
+}
+
+@media (max-width: 780px) {
+  .hud {
+    padding: 10px 10px 0;
+  }
+  .hud-plaque {
+    display: none;
+  }
+  .hud-pill {
+    padding: 4px 9px;
+    min-width: 54px;
+  }
+  .hud-value {
+    font-size: 14px;
+  }
+  .hud-action {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  #footer {
+    display: none;
+  }
+  .title-card {
+    padding: 22px 22px 20px;
+  }
 }
