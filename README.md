@@ -10,7 +10,7 @@ Just double-click `index.html`, or serve the folder with any static HTTP server.
 
 ## Game
 
-- Two atmospheric 3D worlds: *Pepperoni Plains* (sunlit summer meadow) and *Four Cheese Fortress* (golden-hour twilight sky fortress)
+- Four escalating 3D worlds: *Pepperoni Plains* (sunlit meadow), *Four Cheese Fortress* (golden-hour sky fortress), *Basil Breeze Citadel* (misty jade sky-sanctuary), and *Starlight Oven Summit* (starry night-sky finale)
 - Stomp woodland Mushroom Grunts, kick Shellcrab shells, collect golden coins
 - Carved mystery blocks hide coins and an enchanted extra pizza-slice power-up (complete with a baker's toque!)
 - Reach the billowing banner pole and cozy hillside pizzeria cottage before the timer runs out

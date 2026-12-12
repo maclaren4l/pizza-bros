@@ -242,6 +242,183 @@ window.PB = window.PB || {};
     return toStrings(rows);
   }
 
+  // ------------------------------------------------------------------
+  // LEVEL 3 -- "Basil Breeze Citadel"  (high-altitude sky-sanctuary:
+  // ascending terraced platforms, tall brick towers, brisk shellcrab
+  // patrols -- every hop strictly obeys the 2-tile rise / bridged-gap caps)
+  // ------------------------------------------------------------------
+  function buildLevel3() {
+    const W = 268;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [38, 40], [72, 75], [108, 114], [140, 143],
+      [168, 174], [202, 204], [228, 230],
+    ]);
+
+    coinLine(rows, 8, 7, 5);
+    block(rows, 14, 'P');             // early power-up
+
+    // Ascending sky-terrace: row 8 -> row 6 -> row 4 over solid ground.
+    platform(rows, 19, 4, 8); coinLine(rows, 6, 19, 4);
+    platform(rows, 25, 4, 6); coinLine(rows, 4, 25, 4);
+    platform(rows, 31, 4, 4);
+    enemyAt(rows, 27, 6, 'g');
+    enemyAt(rows, 33, 4, 'g');
+
+    coinArc(rows, 39, 5);             // over pit 1
+
+    // Tall 4-step citadel gatehouse leading to an elevated skywalk.
+    stairsUp(rows, 46, 4);
+    platform(rows, 50, 5, 6);
+    coinLine(rows, 4, 51, 3);
+    enemyAt(rows, 52, 6, 'k');
+    stairsDown(rows, 55, 4);
+
+    block(rows, 63, '?'); block(rows, 65, 'B'); block(rows, 67, '?');
+    coinArc(rows, 73, 5);             // over pit 2
+
+    // High pipe duo with elevated reward platform above.
+    pipe(rows, 80); coinArc(rows, 80, 5);
+    platform(rows, 84, 4, 6); coinLine(rows, 4, 84, 4);
+    pipe(rows, 90); coinArc(rows, 90, 5);
+
+    // Second power-up tucked on an upper block before the long sky-bridge.
+    block(rows, 98, 'P');
+    coinLine(rows, 8, 99, 6);
+
+    // Sky-bridge across wide pit (108-114).
+    platform(rows, 110, 3, 8); coinLine(rows, 6, 110, 3);
+
+    // Twin ascending & descending brick arches.
+    platform(rows, 120, 4, 8); coinLine(rows, 6, 120, 4);
+    platform(rows, 127, 5, 6); coinLine(rows, 4, 127, 5);
+    enemyAt(rows, 129, 6, 'g');
+    platform(rows, 134, 3, 8);
+    coinArc(rows, 141, 5);            // over pit 4
+
+    // Citadel courtyard blocks & shellcrab patrol.
+    block(rows, 150, '?'); block(rows, 152, 'B'); block(rows, 154, '?');
+    coinLine(rows, 8, 158, 7);
+
+    // Wide cloud-bridge across pit (168-174).
+    platform(rows, 169, 3, 8); coinLine(rows, 6, 169, 3);
+    platform(rows, 172, 2, 6);
+
+    // Final high spire climb (5-step stairs up, flat peak, 5-step down).
+    stairsUp(rows, 182, 5);
+    platform(rows, 186, 5, 5);
+    coinLine(rows, 4, 187, 3);
+    enemyAt(rows, 188, 5, 'k');
+    stairsDown(rows, 191, 5);
+
+    coinArc(rows, 203, 5);            // over pit 6
+    platform(rows, 209, 4, 8); coinLine(rows, 6, 209, 4);
+    platform(rows, 216, 4, 6); coinLine(rows, 4, 216, 4);
+    enemyAt(rows, 218, 6, 'g');
+    coinArc(rows, 229, 5);            // over final pit
+    coinLine(rows, 8, 234, 10);
+    block(rows, 238, '?'); block(rows, 240, '?');
+
+    // Ground patrols (avoiding pit & staircase columns).
+    [12, 43, 61, 69, 86, 95, 103, 124, 136, 148, 160, 179, 199, 213, 224, 236, 244].forEach(function (c) { enemy(rows, c, 'g'); });
+    [77, 101, 156, 197, 222, 242].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 254);
+    return toStrings(rows);
+  }
+
+  // ------------------------------------------------------------------
+  // LEVEL 4 -- "Starlight Oven Summit"  (grand night-sky finale above the
+  // clouds: dramatic multi-tier towers, wide bridged chasms, fast patrols)
+  // ------------------------------------------------------------------
+  function buildLevel4() {
+    const W = 290;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [34, 36], [64, 70], [98, 101], [128, 135],
+      [162, 165], [188, 195], [220, 223], [248, 250],
+    ]);
+
+    coinLine(rows, 8, 6, 5);
+    block(rows, 13, 'P');             // early power-up
+
+    // Opening double-tier sky steps.
+    platform(rows, 18, 3, 8); coinLine(rows, 6, 18, 3);
+    platform(rows, 23, 3, 6); coinLine(rows, 4, 23, 3);
+    platform(rows, 28, 3, 8); coinLine(rows, 6, 28, 3);
+    enemyAt(rows, 24, 6, 'g');
+    coinArc(rows, 35, 5);             // over pit 1
+
+    // First summit tower.
+    stairsUp(rows, 42, 4);
+    platform(rows, 46, 5, 6);
+    coinLine(rows, 4, 47, 3);
+    enemyAt(rows, 48, 6, 'k');
+    stairsDown(rows, 51, 4);
+
+    block(rows, 58, '?'); block(rows, 60, '?');
+    // Bridged wide chasm (64-70).
+    platform(rows, 66, 3, 8); coinLine(rows, 6, 66, 3);
+
+    // High lantern alley with alternating pipes & sky ledges.
+    pipe(rows, 76); coinArc(rows, 76, 5);
+    platform(rows, 80, 4, 6); coinLine(rows, 4, 80, 4);
+    enemyAt(rows, 82, 6, 'g');
+    pipe(rows, 88); coinArc(rows, 88, 5);
+    coinArc(rows, 99, 5);             // over pit 3
+
+    // Mid-stage sanctuary power-up & elevated walkway.
+    block(rows, 106, 'P');
+    platform(rows, 110, 4, 8); coinLine(rows, 6, 110, 4);
+    platform(rows, 116, 4, 6); coinLine(rows, 4, 116, 4);
+    platform(rows, 122, 4, 8); coinLine(rows, 6, 122, 4);
+    enemyAt(rows, 118, 6, 'k');
+
+    // Bridged chasm 2 (128-135): two stepping-stone sky islands.
+    platform(rows, 130, 2, 8); coinLine(rows, 6, 130, 2);
+    platform(rows, 133, 2, 6); coinLine(rows, 4, 133, 2);
+
+    // Twin block cluster & guarded pipe corridor.
+    block(rows, 142, '?'); block(rows, 144, 'B'); block(rows, 146, '?');
+    block(rows, 148, 'B'); block(rows, 150, '?');
+    pipe(rows, 156); coinArc(rows, 156, 5);
+    coinArc(rows, 163, 5);            // over pit 5
+
+    // Grand Citadel Staircase (5 steps up, elevated skybridge, 5 steps down).
+    stairsUp(rows, 170, 5);
+    platform(rows, 174, 5, 5);
+    coinLine(rows, 4, 175, 3);
+    enemyAt(rows, 176, 5, 'g');
+    stairsDown(rows, 179, 5);
+
+    // Final aerial chasm bridge (188-195).
+    platform(rows, 190, 3, 8); coinLine(rows, 6, 190, 3);
+    platform(rows, 193, 2, 6);
+
+    // Victory approach terrace.
+    block(rows, 202, '?'); block(rows, 204, 'B'); block(rows, 206, '?');
+    platform(rows, 209, 4, 8); coinLine(rows, 6, 209, 4);
+    platform(rows, 214, 4, 6); coinLine(rows, 4, 214, 4);
+    enemyAt(rows, 216, 6, 'g');
+    coinArc(rows, 221, 5);            // over pit 7
+
+    // Summit finale rampart.
+    stairsUp(rows, 230, 4);
+    platform(rows, 234, 4, 6); coinLine(rows, 4, 234, 4);
+    enemyAt(rows, 236, 6, 'k');
+    stairsDown(rows, 238, 4);
+    coinArc(rows, 249, 5);            // over final pit
+    coinLine(rows, 8, 254, 12);
+    block(rows, 258, '?'); block(rows, 260, '?'); block(rows, 262, '?');
+
+    // Ground patrols (avoiding pit & staircase columns).
+    [11, 39, 56, 73, 84, 94, 104, 114, 125, 140, 152, 168, 186, 200, 212, 227, 245, 255, 266].forEach(function (c) { enemy(rows, c, 'g'); });
+    [59, 92, 108, 145, 160, 198, 225, 244, 264].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 276);
+    return toStrings(rows);
+  }
+
   function padRows(rows) {
     const width = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
     return rows.map(function (r) { return r.length < width ? r + ' '.repeat(width - r.length) : r; });
@@ -301,6 +478,7 @@ window.PB = window.PB || {};
 
     return {
       name: meta.name,
+      act: meta.act,
       width: width,
       height: height,
       tiles: tiles,
@@ -312,7 +490,9 @@ window.PB = window.PB || {};
   }
 
   PB.levels = [
-    parseLevel(buildLevel1(), { name: 'Pepperoni Plains' }),
-    parseLevel(buildLevel2(), { name: 'Four Cheese Fortress' }),
+    parseLevel(buildLevel1(), { name: 'Pepperoni Plains', act: 'Act I' }),
+    parseLevel(buildLevel2(), { name: 'Four Cheese Fortress', act: 'Act II' }),
+    parseLevel(buildLevel3(), { name: 'Basil Breeze Citadel', act: 'Act III' }),
+    parseLevel(buildLevel4(), { name: 'Starlight Oven Summit', act: 'Act IV' }),
   ];
 })(window.PB);

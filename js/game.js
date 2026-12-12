@@ -85,13 +85,14 @@ window.PB = window.PB || {};
       winScore: byId('win-score'),
     };
 
-    const act1Btn = byId('btn-act-1');
-    const act2Btn = byId('btn-act-2');
+    const actBtns = document.querySelectorAll('.act-pill');
     this.selectedAct = 0;
     function selectAct(idx, btnEl) {
       self.selectedAct = idx;
-      if (act1Btn) act1Btn.classList.toggle('is-active', idx === 0);
-      if (act2Btn) act2Btn.classList.toggle('is-active', idx === 1);
+      actBtns.forEach(function (b) {
+        const bIdx = parseInt(b.getAttribute('data-act'), 10);
+        b.classList.toggle('is-active', bIdx === idx);
+      });
       if (self.state === STATE.TITLE) {
         self.levelIndex = idx;
         self.loadLevel(idx);
@@ -99,8 +100,11 @@ window.PB = window.PB || {};
       }
       if (btnEl && btnEl.blur) btnEl.blur();
     }
-    if (act1Btn) act1Btn.addEventListener('click', function () { selectAct(0, act1Btn); });
-    if (act2Btn) act2Btn.addEventListener('click', function () { selectAct(1, act2Btn); });
+    actBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectAct(parseInt(btn.getAttribute('data-act'), 10) || 0, btn);
+      });
+    });
 
     const startBtn = byId('btn-start');
     if (startBtn) {
@@ -708,7 +712,10 @@ window.PB = window.PB || {};
     if (last.levelName !== lvlName) {
       last.levelName = lvlName;
       if (ui.levelBadge) ui.levelBadge.textContent = lvlName;
-      if (ui.levelAct) ui.levelAct.textContent = this.levelIndex === 0 ? 'Act I' : 'Act II';
+      if (ui.levelAct) {
+        const src = PB.levels[this.levelIndex];
+        ui.levelAct.textContent = (src && src.act) ? src.act : ('Act ' + (this.levelIndex + 1));
+      }
     }
     const muted = PB.audio.isMuted();
     if (last.muted !== muted) {

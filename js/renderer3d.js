@@ -9,7 +9,8 @@ window.PB = window.PB || {};
 
   const TILE = PB.TILE;
 
-  // Theme palettes for Level 1 (Sunlit Meadow) and Level 2 (Golden-Hour Sky Fortress).
+  // Theme palettes for Acts I-IV (Sunlit Meadow, Golden-Hour Fortress,
+  // Misty Jade Sky Citadel, and Starlight Oven Summit).
   const THEMES = [
     {
       name: 'meadow',
@@ -31,6 +32,7 @@ window.PB = window.PB || {};
       cloudShade: 0xd4e6f5,
       moteColor: 0xfffbe0,
       isTwilight: false,
+      hasFloatingIslands: false,
     },
     {
       name: 'fortress',
@@ -52,6 +54,51 @@ window.PB = window.PB || {};
       cloudShade: 0xc28a9e,
       moteColor: 0xffe484,
       isTwilight: true,
+      hasFloatingIslands: true,
+    },
+    {
+      name: 'citadel',
+      skyTop: 0x1d6c88,
+      skyMid: 0x5ec2b7,
+      skyHorizon: 0xe8f7e4,
+      sunColor: 0xf4ffec,
+      sunDir: new THREE.Vector3(0.36, 0.62, -0.70).normalize(),
+      fogColor: 0xcbeee2,
+      fogNear: 28,
+      fogFar: 96,
+      hemiSky: 0x9ef0df,
+      hemiGround: 0x4c8a6c,
+      hemiIntensity: 0.94,
+      dirColor: 0xf4ffe8,
+      dirIntensity: 1.36,
+      hillColors: [0x4c9e82, 0x458b84, 0x548399],
+      cloudColor: 0xf7fff8,
+      cloudShade: 0xbbe2db,
+      moteColor: 0xe6fff2,
+      isTwilight: false,
+      hasFloatingIslands: true,
+    },
+    {
+      name: 'summit',
+      skyTop: 0x12193a,
+      skyMid: 0x3b3d7a,
+      skyHorizon: 0xc97b74,
+      sunColor: 0xffeaad,
+      sunDir: new THREE.Vector3(0.42, 0.44, -0.79).normalize(),
+      fogColor: 0x4f4875,
+      fogNear: 28,
+      fogFar: 98,
+      hemiSky: 0x8ea0dc,
+      hemiGround: 0x3f364e,
+      hemiIntensity: 0.86,
+      dirColor: 0xffe0a8,
+      dirIntensity: 1.28,
+      hillColors: [0x33475c, 0x323b59, 0x383254],
+      cloudColor: 0xd9c7e6,
+      cloudShade: 0x6f6899,
+      moteColor: 0xffe878,
+      isTwilight: true,
+      hasFloatingIslands: true,
     },
   ];
 
@@ -1517,8 +1564,8 @@ window.PB = window.PB || {};
       }
     }
 
-    // 6) Level 2 Special: Floating *Laputa* Sky-Islands in the twilight distance!
-    if (th.isTwilight) {
+    // 6) Floating *Laputa* Sky-Islands in the high-altitude distance (Acts II-IV)!
+    if (th.hasFloatingIslands) {
       for (let x = 18; x < levelWidth; x += 38) {
         const island = new THREE.Group();
         island.position.set(x, 8.6 + rand() * 3.2, -17 - rand() * 9);

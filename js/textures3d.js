@@ -536,6 +536,10 @@ window.PB = window.PB || {};
         },
       ],
     };
+    // Act III (Basil Breeze Citadel) shares crisp airy day textures;
+    // Act IV (Starlight Oven Summit) shares weathered twilight stone textures.
+    built.themes.push(built.themes[0]);
+    built.themes.push(built.themes[1]);
     return built;
   }
 
