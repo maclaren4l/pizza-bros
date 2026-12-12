@@ -10,6 +10,7 @@ window.PB = window.PB || {};
   const NAMES = ['jump', 'coin', 'stomp', 'powerup', 'hurt', 'die', 'win', 'theme'];
   const EXTENSIONS = ['ogg', 'wav', 'mp3'];
   const BASE_PATH = 'assets/sounds/';
+  const CACHE_BUST = '?v=2';
 
   const buffers = {};   // name -> HTMLAudioElement (the loaded, ready-to-clone source) or null
   let muted = false;
@@ -36,7 +37,7 @@ window.PB = window.PB || {};
           resolve(null);
           return;
         }
-        const url = BASE_PATH + name + '.' + ext;
+        const url = BASE_PATH + name + '.' + ext + CACHE_BUST;
         const onOk = function () {
           cleanup();
           settled = true;
