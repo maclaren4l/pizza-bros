@@ -78,13 +78,24 @@ window.PB = window.PB || {};
     });
   }
 
+  const VOLUMES = {
+    theme: 0.4,
+    stomp: 0.45,
+    jump: 0.55,
+    coin: 0.55,
+    powerup: 0.65,
+    hurt: 0.6,
+    die: 0.6,
+    win: 0.65,
+  };
+
   function play(name) {
     if (muted) return;
     const src = buffers[name];
     if (!src) return; // silent no-op for missing/failed sounds
     try {
       const node = src.cloneNode(true);
-      node.volume = name === 'theme' ? 0.4 : 0.8;
+      node.volume = VOLUMES[name] != null ? VOLUMES[name] : 0.65;
       const p = node.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
     } catch (err) {

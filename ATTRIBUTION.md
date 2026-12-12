@@ -40,13 +40,10 @@ All sound effects and music included in this project are released under Creative
 - **Original File:** Powerup 1.wav
 
 ### stomp.wav
-- **Source:** 8-Bit Sound Effect Pack (Vol. 001)
-- **Creator:** @Shades
-- **URL:** https://opengameart.org/content/8-bit-sound-effect-pack-vol-001
-- **License:** CC0 (Public Domain)
+- **Source:** Custom procedurally synthesized soft marimba/bubble pop (replaced the previous loud `Explosion 1.wav`)
 - **Format:** WAV, 44.1 kHz, 16-bit, Mono
-- **Size:** 231.6 KB
-- **Original File:** Explosion 1.wav
+- **Duration:** 0.165 s
+- **Size:** 14.3 KB
 
 ### die.wav
 - **Source:** 8-Bit Sound Effect Pack (Vol. 001)
