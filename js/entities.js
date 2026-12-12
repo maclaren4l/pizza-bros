@@ -409,9 +409,12 @@ window.PB = window.PB || {};
   }
 
   // Kicking a stationary shell sends it sliding in the given direction.
+  // Give a brief grace cooldown so the player isn't hurt on the very next
+  // frame while still overlapping the shell they just kicked.
   function kickShell(e, dir) {
     e.state = 'shell_sliding';
     e.vx = PHY.SHELL_SPEED * dir;
+    e.bounceCooldown = PHY.STOMP_COOLDOWN * 2;
   }
 
   // Stomping a sliding shell stops it dead back to idle.

@@ -466,7 +466,11 @@ window.PB = window.PB || {};
       if (en.bounceCooldown > 0) continue;
       if (!E.rectsOverlap(p, en)) continue;
 
-      const stomp = !p.onGround && p.vy > 0;
+      // Treat as a stomp if airborne & falling, OR if the player descended
+      // onto the enemy from above and hit the ground tile on the exact same
+      // physics tick (which zeroes vy and sets onGround = true).
+      const wasFallingOnto = p.prevY != null && (p.y > p.prevY) && (p.prevY + p.h <= en.y + en.h * 0.65);
+      const stomp = (!p.onGround && p.vy > 0) || wasFallingOnto;
 
       if (en.type === 'grunt') {
         if (stomp) {
@@ -495,10 +499,12 @@ window.PB = window.PB || {};
           if (stomp) {
             E.bouncePlayer(p, en);
             PB.renderer3d.onStomp(en.x, en.y);
+            PB.audio.play('stomp');
           } else {
             const dir = p.x < en.x ? 1 : -1;
             E.kickShell(en, dir);
             PB.renderer3d.onStomp(en.x, en.y);
+            PB.audio.play('stomp');
           }
         } else if (en.state === 'shell_sliding') {
           if (stomp) {
@@ -506,6 +512,7 @@ window.PB = window.PB || {};
             this.addScore(100);
             E.bouncePlayer(p, en);
             PB.renderer3d.onStomp(en.x, en.y);
+            PB.audio.play('stomp');
           } else {
             this.hurtOrKillPlayer();
           }
