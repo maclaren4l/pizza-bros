@@ -170,9 +170,11 @@ window.PB = window.PB || {};
     }
     item.vy += PHY.GRAVITY * dt;
     if (item.vy > PHY.MAX_FALL_SPEED) item.vy = PHY.MAX_FALL_SPEED;
+    const prevVx = item.vx;
     const res = moveAndCollide(item, level, dt);
-    if (res.hitWallDir !== 0) item.vx = -item.vx;
-    if (res.onGround && !groundAheadOf(item, level, item.vx > 0 ? 1 : -1)) {
+    if (res.hitWallDir !== 0) {
+      item.vx = prevVx !== 0 ? -prevVx : -res.hitWallDir * PHY.ENEMY_WALK_SPEED;
+    } else if (res.onGround && !groundAheadOf(item, level, item.vx > 0 ? 1 : -1)) {
       item.vx = -item.vx;
     }
   }
@@ -342,10 +344,14 @@ window.PB = window.PB || {};
     }
     e.vy += PHY.GRAVITY * dt;
     if (e.vy > PHY.MAX_FALL_SPEED) e.vy = PHY.MAX_FALL_SPEED;
+    const prevVx = e.vx;
     const res = moveAndCollide(e, level, dt);
-    if (res.hitWallDir !== 0) e.vx = -e.vx;
-    const dir = e.vx > 0 ? 1 : -1;
-    if (res.onGround && !groundAheadOf(e, level, dir)) e.vx = -e.vx;
+    if (res.hitWallDir !== 0) {
+      e.vx = prevVx !== 0 ? -prevVx : -res.hitWallDir * PHY.ENEMY_WALK_SPEED;
+    } else {
+      const dir = e.vx > 0 ? 1 : -1;
+      if (res.onGround && !groundAheadOf(e, level, dir)) e.vx = -e.vx;
+    }
 
     e.animTimer += dt;
     if (e.animTimer > 0.25) { e.animTimer = 0; e.animFrame = 1 - e.animFrame; }
@@ -377,12 +383,18 @@ window.PB = window.PB || {};
       return;
     }
 
+    const prevVx = e.vx;
     const res = moveAndCollide(e, level, dt);
-    if (res.hitWallDir !== 0) e.vx = -e.vx;
+    if (res.hitWallDir !== 0) {
+      const speed = e.state === 'shell_sliding' ? PHY.SHELL_SPEED : PHY.ENEMY_WALK_SPEED;
+      e.vx = prevVx !== 0 ? -prevVx : -res.hitWallDir * speed;
+    }
 
     if (e.state === 'walk') {
-      const dir = e.vx > 0 ? 1 : -1;
-      if (res.onGround && !groundAheadOf(e, level, dir)) e.vx = -e.vx;
+      if (res.hitWallDir === 0) {
+        const dir = e.vx > 0 ? 1 : -1;
+        if (res.onGround && !groundAheadOf(e, level, dir)) e.vx = -e.vx;
+      }
       e.animTimer += dt;
       if (e.animTimer > 0.25) { e.animTimer = 0; e.animFrame = 1 - e.animFrame; }
     } else if (e.state === 'shell_sliding') {
