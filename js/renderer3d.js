@@ -9,8 +9,7 @@ window.PB = window.PB || {};
 
   const TILE = PB.TILE;
 
-  // Theme palettes for Acts I-IV (Sunlit Meadow, Golden-Hour Fortress,
-  // Misty Jade Sky Citadel, and Starlight Oven Summit).
+  // Theme palettes for Acts I-VIII.
   const THEMES = [
     {
       name: 'meadow',
@@ -33,6 +32,7 @@ window.PB = window.PB || {};
       moteColor: 0xfffbe0,
       isTwilight: false,
       hasFloatingIslands: false,
+      hasAurora: false,
     },
     {
       name: 'fortress',
@@ -55,6 +55,7 @@ window.PB = window.PB || {};
       moteColor: 0xffe484,
       isTwilight: true,
       hasFloatingIslands: true,
+      hasAurora: false,
     },
     {
       name: 'citadel',
@@ -77,6 +78,8 @@ window.PB = window.PB || {};
       moteColor: 0xe6fff2,
       isTwilight: false,
       hasFloatingIslands: true,
+      hasAurora: false,
+      foliageTint: 0xdaf5ea,
     },
     {
       name: 'summit',
@@ -99,6 +102,115 @@ window.PB = window.PB || {};
       moteColor: 0xffe878,
       isTwilight: true,
       hasFloatingIslands: true,
+      hasAurora: false,
+      grassTint: 0xdce2f5,
+    },
+    {
+      name: 'sanctuary',
+      skyTop: 0x6a9ed9,
+      skyMid: 0xf0b5a4,
+      skyHorizon: 0xfff3d9,
+      sunColor: 0xfff8dc,
+      sunDir: new THREE.Vector3(0.34, 0.42, -0.84).normalize(),
+      fogColor: 0xf6dfd0,
+      fogNear: 28,
+      fogFar: 98,
+      hemiSky: 0xffd7c2,
+      hemiGround: 0x8a9c63,
+      hemiIntensity: 0.96,
+      dirColor: 0xfff1cf,
+      dirIntensity: 1.40,
+      hillColors: [0x82b36a, 0x9ca676, 0xb89da0],
+      cloudColor: 0xfff6ea,
+      cloudShade: 0xe8c7be,
+      moteColor: 0xfff3b8,
+      isTwilight: false,
+      hasFloatingIslands: true,
+      hasAurora: false,
+      grassTint: 0xfff3dc,
+      brickTint: 0xffe8d2,
+      foliageTint: 0xfaf0d2,
+    },
+    {
+      name: 'aurora',
+      skyTop: 0x0b2530,
+      skyMid: 0x1d6a6c,
+      skyHorizon: 0x8ad8c0,
+      sunColor: 0xd8fff2,
+      sunDir: new THREE.Vector3(0.38, 0.52, -0.76).normalize(),
+      fogColor: 0x326a6c,
+      fogNear: 28,
+      fogFar: 98,
+      hemiSky: 0x7ef0d0,
+      hemiGround: 0x2f4d4a,
+      hemiIntensity: 0.90,
+      dirColor: 0xdcfef2,
+      dirIntensity: 1.26,
+      hillColors: [0x2c6b60, 0x28565c, 0x254052],
+      cloudColor: 0xc2f0e6,
+      cloudShade: 0x4b8786,
+      moteColor: 0x9effe4,
+      isTwilight: true,
+      hasFloatingIslands: true,
+      hasAurora: true,
+      auroraColor: 0x5effb8,
+      grassTint: 0xd0f2e6,
+      foliageTint: 0xc6efe2,
+      brickTint: 0xd8e8e6,
+    },
+    {
+      name: 'caldera',
+      skyTop: 0x3b1724,
+      skyMid: 0xb24a34,
+      skyHorizon: 0xffb35c,
+      sunColor: 0xffe08a,
+      sunDir: new THREE.Vector3(0.46, 0.24, -0.85).normalize(),
+      fogColor: 0xc96c4c,
+      fogNear: 26,
+      fogFar: 94,
+      hemiSky: 0xffa675,
+      hemiGround: 0x5c3429,
+      hemiIntensity: 0.90,
+      dirColor: 0xffc878,
+      dirIntensity: 1.38,
+      hillColors: [0x5e3b38, 0x4c3036, 0x3f2632],
+      cloudColor: 0xffc79e,
+      cloudShade: 0x994a42,
+      moteColor: 0xffd25a,
+      isTwilight: true,
+      hasFloatingIslands: true,
+      hasAurora: false,
+      grassTint: 0xd6b078,
+      soilTint: 0xe6b49c,
+      brickTint: 0xf7c2a8,
+      foliageTint: 0xe0a06a,
+    },
+    {
+      name: 'crown',
+      skyTop: 0x101c4a,
+      skyMid: 0x4c448c,
+      skyHorizon: 0xf0c2b0,
+      sunColor: 0xfff5cc,
+      sunDir: new THREE.Vector3(0.40, 0.50, -0.77).normalize(),
+      fogColor: 0x625a94,
+      fogNear: 28,
+      fogFar: 102,
+      hemiSky: 0xc2b8f5,
+      hemiGround: 0x463d5e,
+      hemiIntensity: 0.92,
+      dirColor: 0xfff0c4,
+      dirIntensity: 1.34,
+      hillColors: [0x3c4d73, 0x434273, 0x544473],
+      cloudColor: 0xf0e6fa,
+      cloudShade: 0x897eb5,
+      moteColor: 0xfff08a,
+      isTwilight: true,
+      hasFloatingIslands: true,
+      hasAurora: true,
+      auroraColor: 0x9ee6ff,
+      grassTint: 0xe8e2f8,
+      brickTint: 0xf5eadc,
+      foliageTint: 0xe2dcf5,
     },
   ];
 
@@ -277,6 +389,8 @@ window.PB = window.PB || {};
       uSunColor: { value: new THREE.Color(THEMES[0].sunColor) },
       uSunDir: { value: THEMES[0].sunDir.clone() },
       uTime: { value: 0 },
+      uAurora: { value: 0 },
+      uAuroraColor: { value: new THREE.Color(0x5effb8) },
     };
 
     const skyMat = new THREE.ShaderMaterial({
@@ -298,6 +412,8 @@ window.PB = window.PB || {};
         'uniform vec3 uSunColor;',
         'uniform vec3 uSunDir;',
         'uniform float uTime;',
+        'uniform float uAurora;',
+        'uniform vec3 uAuroraColor;',
         'varying vec3 vWorldDir;',
         'void main() {',
         '  vec3 dir = normalize(vWorldDir);',
@@ -317,6 +433,14 @@ window.PB = window.PB || {};
         '  float wisp = sin(dir.x * 11.0 + uTime * 0.06) * cos(dir.z * 7.0 - uTime * 0.04);',
         '  float wispMask = smoothstep(0.08, 0.32, h) * (1.0 - smoothstep(0.45, 0.82, h));',
         '  col = mix(col, mix(uHorizonColor, vec3(1.0), 0.55), max(0.0, wisp) * wispMask * 0.10);',
+        '  // Shimmering Ghibli aurora ribbons (Acts VI & VIII)',
+        '  if (uAurora > 0.01) {',
+        '    float wave1 = sin(dir.x * 9.0 + uTime * 0.35) * 0.06 + cos(dir.x * 16.0 - uTime * 0.22) * 0.03;',
+        '    float ribbon1 = exp(-abs(h - (0.34 + wave1)) * 18.0);',
+        '    float ribbon2 = exp(-abs(h - (0.48 - wave1 * 0.8)) * 22.0) * 0.65;',
+        '    float curtain = 0.65 + 0.35 * sin(dir.x * 28.0 + uTime * 0.9);',
+        '    col += uAuroraColor * (ribbon1 + ribbon2) * curtain * uAurora * 0.36;',
+        '  }',
         '  gl_FragColor = vec4(col, 1.0);',
         '}',
       ].join('\n'),
@@ -334,21 +458,23 @@ window.PB = window.PB || {};
       return new THREE.MeshToonMaterial(Object.assign({ gradientMap: grad }, params));
     }
 
-    // Build per-theme materials (Level 1 Day Meadow, Level 2 Twilight Fortress).
-    this.themeMats = this.tex.themes.map(function (t, idx) {
-      const grassMat = toon({ map: t.grassTop, color: 0xffffff });
-      const soilMat = toon({ map: t.soilSide, color: 0xffffff });
-      const soilDeepMat = toon({ map: t.soilDeep, color: 0xffffff });
-      const brickMat = toon({ map: t.brick, color: 0xffffff });
+    // Build per-theme materials mapped from THEMES onto the cached day/twilight texture sets.
+    const selfTex = this.tex;
+    this.themeMats = THEMES.map(function (th) {
+      const t = selfTex.themes[th.isTwilight ? 1 : 0];
+      const grassMat = toon({ map: t.grassTop, color: th.grassTint || 0xffffff });
+      const soilMat = toon({ map: t.soilSide, color: th.soilTint || 0xffffff });
+      const soilDeepMat = toon({ map: t.soilDeep, color: th.soilTint || 0xffffff });
+      const brickMat = toon({ map: t.brick, color: th.brickTint || 0xffffff });
       const questionMat = toon({
         map: t.question,
         color: 0xffffff,
-        emissive: new THREE.Color(idx === 1 ? 0x6b3a0c : 0x4a2906),
+        emissive: new THREE.Color(th.isTwilight ? 0x6b3a0c : 0x4a2906),
         emissiveIntensity: 0.35,
       });
-      const usedMat = toon({ map: t.used, color: 0xffffff });
+      const usedMat = toon({ map: t.used, color: th.brickTint || 0xffffff });
       const pipeMat = toon({ map: t.pipe, color: 0xffffff });
-      const foliageMat = toon({ map: t.foliage, color: 0xffffff });
+      const foliageMat = toon({ map: t.foliage, color: th.foliageTint || 0xffffff });
 
       return {
         grassMat: grassMat,
@@ -951,6 +1077,8 @@ window.PB = window.PB || {};
     this.skyUniforms.uHorizonColor.value.setHex(th.skyHorizon);
     this.skyUniforms.uSunColor.value.setHex(th.sunColor);
     this.skyUniforms.uSunDir.value.copy(th.sunDir);
+    this.skyUniforms.uAurora.value = th.hasAurora ? 1.0 : 0.0;
+    this.skyUniforms.uAuroraColor.value.setHex(th.auroraColor || 0x5effb8);
 
     this.scene.fog = new THREE.Fog(th.fogColor, th.fogNear, th.fogFar);
 
@@ -1489,9 +1617,9 @@ window.PB = window.PB || {};
     }
 
     // 4) Iconic Turning Countryside Windmills (Kiki's / Nausicaä vibe!).
-    const windmillXs = [28, 92, 162, 206];
+    const windmillXs = [];
+    for (let wx = 28; wx < levelWidth - 14; wx += 64) windmillXs.push(wx);
     windmillXs.forEach(function (wx) {
-      if (wx > levelWidth - 10) return;
       const wm = new THREE.Group();
       wm.position.set(wx, 1.4, -10.5);
 
@@ -2137,7 +2265,8 @@ window.PB = window.PB || {};
       const lookAhead = p.facing * 1.35;
       let focusX = px + lookAhead;
       focusX = Math.max(halfSpan, Math.min(focusX, Math.max(halfSpan, this.levelWidth - halfSpan)));
-      const focusY = Math.max(4.6, Math.min(7.8, py + 1.55));
+      const maxFocusY = Math.max(9.2, this.levelHeight - 2.4);
+      const focusY = Math.max(4.6, Math.min(maxFocusY, py + 1.55));
 
       const smoothX = Math.min(1, dt * 7.5);
       const smoothY = Math.min(1, dt * 4.5);

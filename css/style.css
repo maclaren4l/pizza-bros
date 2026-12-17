@@ -243,7 +243,7 @@ html, body {
 /* Title floats gracefully over the upper-center sunlit sky so the meadow & hero shine below */
 .overlay-title {
   align-items: flex-start;
-  padding-top: min(10vh, 72px);
+  padding-top: min(5vh, 36px);
   background: linear-gradient(
     to bottom,
     rgba(255, 250, 238, 0.20) 0%,
@@ -254,10 +254,10 @@ html, body {
 
 .title-card {
   text-align: center;
-  max-width: 580px;
-  padding: 28px 34px 24px;
+  max-width: 630px;
+  padding: 20px 28px 18px;
   border-radius: 22px;
-  background: rgba(252, 246, 232, 0.82);
+  background: rgba(252, 246, 232, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1.5px solid rgba(114, 78, 46, 0.28);
@@ -266,7 +266,7 @@ html, body {
 
 .title-eyebrow,
 .card-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 11px;
   letter-spacing: 2.2px;
   text-transform: uppercase;
@@ -277,7 +277,7 @@ html, body {
 .title-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(40px, 6.2vw, 62px);
+  font-size: clamp(34px, 5.2vw, 54px);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.05;
@@ -286,28 +286,31 @@ html, body {
 }
 
 .title-subtitle {
-  margin: 12px auto 16px;
-  max-width: 440px;
-  font-size: 15px;
-  line-height: 1.5;
+  margin: 8px auto 12px;
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.4;
   color: var(--ink-soft);
 }
 
 .act-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 6px 8px;
+  margin-bottom: 14px;
 }
 
 .act-pill {
   cursor: pointer;
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 5px 12px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--ink-soft);
   background: rgba(255, 252, 244, 0.65);
   border: 1.5px solid rgba(114, 78, 46, 0.24);
@@ -616,6 +619,13 @@ html.touch-device #touch-controls {
     display: none;
   }
   .title-card {
-    padding: 22px 22px 20px;
+    padding: 18px 18px 16px;
+    max-width: 94vw;
+  }
+  .act-picker {
+    grid-template-columns: 1fr;
+    max-height: 170px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 }

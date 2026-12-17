@@ -222,7 +222,7 @@ window.PB = window.PB || {};
     this.particles = [];
     this.blockBumps.clear();
     this.camera.x = 0;
-    this.timer = PB.TIMER_START;
+    this.timer = src.timer || PB.TIMER_START;
     this.deathTimer = 0;
     this.clearPhase = null;
     this.flagY = this.level.flag ? this.level.flag.row * TILE : 0;

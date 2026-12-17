@@ -419,6 +419,466 @@ window.PB = window.PB || {};
     return toStrings(rows);
   }
 
+  // ------------------------------------------------------------------
+  // LEVEL 5 -- "Truffle Cloud Sanctuary"  (golden-dawn sanctuary above
+  // the clouds: soaring 4-tier terraces reaching row 2, 3 bridged chasms,
+  // twin pipe gauntlets, and sweeping high-road coin lines)
+  // ------------------------------------------------------------------
+  function buildLevel5() {
+    const W = 308;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [32, 34], [60, 67], [94, 96], [124, 132],
+      [158, 160], [186, 194], [218, 220], [244, 247], [268, 270],
+    ]);
+
+    coinLine(rows, 8, 6, 4);
+    block(rows, 12, 'P');             // early power-up
+
+    // Soaring 4-tier cloud terrace: row 8 -> 6 -> 4 -> 2!
+    platform(rows, 16, 3, 8); coinLine(rows, 6, 16, 3);
+    platform(rows, 20, 3, 6); coinLine(rows, 4, 20, 3);
+    platform(rows, 24, 3, 4); coinLine(rows, 2, 24, 3);
+    platform(rows, 28, 3, 2); coinLine(rows, 1, 28, 3);
+    enemyAt(rows, 21, 6, 'g');
+    enemyAt(rows, 25, 4, 'k');
+    coinArc(rows, 33, 5);             // over pit 1
+
+    // Sanctuary gate tower (4 steps up, skywalk at row 6, 4 steps down).
+    stairsUp(rows, 40, 4);
+    platform(rows, 44, 6, 6); coinLine(rows, 4, 45, 4);
+    enemyAt(rows, 46, 6, 'g');
+    enemyAt(rows, 48, 6, 'k');
+    stairsDown(rows, 50, 4);
+
+    // Bridged chasm 1 (60-67): 2-step ascending/descending cloud islands.
+    platform(rows, 62, 2, 8); coinLine(rows, 6, 62, 2);
+    platform(rows, 65, 2, 6); coinLine(rows, 4, 65, 2);
+
+    // Twin pipe gauntlet with elevated prize bridge above.
+    pipe(rows, 73); coinArc(rows, 73, 5);
+    platform(rows, 76, 5, 6); coinLine(rows, 4, 76, 5);
+    enemyAt(rows, 78, 6, 'k');
+    pipe(rows, 83); coinArc(rows, 83, 5);
+    block(rows, 88, '?'); block(rows, 90, '?');
+    coinArc(rows, 95, 5);             // over pit 3
+
+    // Second power-up & elevated cloud-walk arcade.
+    block(rows, 101, 'P');
+    platform(rows, 105, 4, 8); coinLine(rows, 6, 105, 4);
+    platform(rows, 111, 5, 6); coinLine(rows, 4, 111, 5);
+    platform(rows, 117, 5, 4); coinLine(rows, 2, 117, 5);
+    enemyAt(rows, 113, 6, 'g');
+    enemyAt(rows, 119, 4, 'k');
+
+    // Bridged chasm 2 (124-132): 3 stepping stones across the abyss.
+    platform(rows, 125, 2, 8); coinLine(rows, 6, 125, 2);
+    platform(rows, 128, 2, 6); coinLine(rows, 4, 128, 2);
+    platform(rows, 131, 2, 8);
+
+    // 5-step dawn spire with glowing block cluster behind.
+    stairsUp(rows, 138, 5);
+    platform(rows, 143, 5, 5); coinLine(rows, 3, 144, 3);
+    enemyAt(rows, 145, 5, 'k');
+    stairsDown(rows, 148, 5);
+    coinArc(rows, 159, 5);            // over pit 5
+
+    // Sanctuary courtyard blocks & power-up #3.
+    block(rows, 165, '?'); block(rows, 167, 'B'); block(rows, 169, 'P');
+    block(rows, 171, 'B'); block(rows, 173, '?');
+    pipe(rows, 179); coinArc(rows, 179, 5);
+
+    // Bridged chasm 3 (186-194): twin elevated cloud spans.
+    platform(rows, 187, 3, 8); coinLine(rows, 6, 187, 3);
+    platform(rows, 191, 3, 6); coinLine(rows, 4, 191, 3);
+
+    // High-road / low-road split with shellcrab guardian.
+    platform(rows, 200, 4, 8); coinLine(rows, 6, 200, 4);
+    platform(rows, 206, 5, 6); coinLine(rows, 4, 206, 5);
+    platform(rows, 212, 4, 4); coinLine(rows, 2, 212, 4);
+    enemyAt(rows, 208, 6, 'k');
+    coinArc(rows, 219, 5);            // over pit 7
+
+    // Twin pipe terrace before finale climb.
+    pipe(rows, 226); coinArc(rows, 226, 5);
+    platform(rows, 230, 4, 6); coinLine(rows, 4, 230, 4);
+    pipe(rows, 237); coinArc(rows, 237, 5);
+    coinArc(rows, 245, 5);            // over pit 8
+
+    // Finale 5-step rampart.
+    stairsUp(rows, 251, 5);
+    platform(rows, 256, 4, 5); coinLine(rows, 3, 256, 4);
+    enemyAt(rows, 258, 5, 'g');
+    stairsDown(rows, 260, 5);
+    coinArc(rows, 269, 5);            // over final pit
+    coinLine(rows, 8, 274, 12);
+    block(rows, 278, '?'); block(rows, 280, '?'); block(rows, 282, '?');
+
+    // Ground patrols (avoiding pits, pipes, and staircases).
+    [11, 37, 56, 70, 77, 86, 99, 108, 115, 135, 155, 163, 175, 183, 198, 204, 214, 223, 233, 241, 266, 275, 286].forEach(function (c) { enemy(rows, c, 'g'); });
+    [58, 80, 91, 112, 136, 170, 209, 231, 249, 284].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 294);
+    return toStrings(rows);
+  }
+
+  // ------------------------------------------------------------------
+  // LEVEL 6 -- "Margherita Aurora Spire"  (mystical northern-lights
+  // twilight: steep 6-step spires, high row-3/4 shellcrab skywalks,
+  // rapid pipe alleys, and chained 3-island aurora bridges)
+  // ------------------------------------------------------------------
+  function buildLevel6() {
+    const W = 326;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [30, 32], [58, 66], [92, 95], [122, 131],
+      [158, 161], [188, 197], [224, 227], [254, 262], [286, 288],
+    ]);
+
+    coinLine(rows, 8, 6, 4);
+    block(rows, 12, 'P');             // early power-up
+
+    // Steep opening aurora steps up to row 3.
+    platform(rows, 16, 3, 8); coinLine(rows, 6, 16, 3);
+    platform(rows, 20, 3, 6); coinLine(rows, 4, 20, 3);
+    platform(rows, 24, 4, 4); coinLine(rows, 2, 24, 4);
+    enemyAt(rows, 25, 4, 'k');
+    coinArc(rows, 31, 5);             // over pit 1
+
+    // First 6-step aurora spire (peak at row 4!).
+    stairsUp(rows, 38, 6);
+    platform(rows, 44, 5, 4); coinLine(rows, 2, 45, 3);
+    enemyAt(rows, 46, 4, 'k');
+    stairsDown(rows, 49, 6);
+
+    // Chained 3-island bridge across pit (58-66).
+    platform(rows, 59, 2, 8); coinLine(rows, 6, 59, 2);
+    platform(rows, 62, 2, 6); coinLine(rows, 4, 62, 2);
+    platform(rows, 65, 2, 8); coinLine(rows, 6, 65, 2);
+
+    // Rapid alternating pipe & high-ledge alley.
+    pipe(rows, 72); coinArc(rows, 72, 5);
+    platform(rows, 75, 3, 6); coinLine(rows, 4, 75, 3);
+    pipe(rows, 80); coinArc(rows, 80, 5);
+    platform(rows, 83, 4, 4); coinLine(rows, 2, 83, 4);
+    enemyAt(rows, 84, 4, 'g');
+    pipe(rows, 88); coinArc(rows, 88, 5);
+    coinArc(rows, 93, 5);             // over pit 3
+
+    // Power-up #2 & suspended aurora skywalk.
+    block(rows, 100, 'P');
+    platform(rows, 104, 4, 8); coinLine(rows, 6, 104, 4);
+    platform(rows, 110, 4, 6); coinLine(rows, 4, 110, 4);
+    platform(rows, 115, 5, 4); coinLine(rows, 2, 115, 5);
+    enemyAt(rows, 112, 6, 'g');
+    enemyAt(rows, 117, 4, 'k');
+
+    // Wide aurora chasm (122-131) with 3 staggered stepping stones.
+    platform(rows, 123, 2, 8); coinLine(rows, 6, 123, 2);
+    platform(rows, 126, 2, 6); coinLine(rows, 4, 126, 2);
+    platform(rows, 129, 2, 4); coinLine(rows, 2, 129, 2);
+
+    // Twin block citadel & guard patrols.
+    block(rows, 138, '?'); block(rows, 140, 'B'); block(rows, 142, '?');
+    block(rows, 144, 'B'); block(rows, 146, '?');
+    pipe(rows, 152); coinArc(rows, 152, 5);
+    coinArc(rows, 159, 5);            // over pit 5
+
+    // 5-step watchtower + row-3 summit perch.
+    stairsUp(rows, 166, 5);
+    platform(rows, 171, 6, 5); coinLine(rows, 3, 172, 4);
+    platform(rows, 172, 4, 3); coinLine(rows, 1, 172, 4);
+    enemyAt(rows, 174, 5, 'k');
+    stairsDown(rows, 177, 5);
+
+    // Chained bridge across pit (188-197).
+    platform(rows, 189, 2, 8); coinLine(rows, 6, 189, 2);
+    platform(rows, 192, 3, 6); coinLine(rows, 4, 192, 3);
+    platform(rows, 196, 2, 8);
+
+    // Power-up #3 & dual-tier aurora terrace.
+    block(rows, 203, 'P');
+    platform(rows, 207, 4, 8); coinLine(rows, 6, 207, 4);
+    platform(rows, 213, 5, 6); coinLine(rows, 4, 213, 5);
+    platform(rows, 219, 3, 4); coinLine(rows, 2, 219, 3);
+    enemyAt(rows, 215, 6, 'k');
+    coinArc(rows, 225, 5);            // over pit 7
+
+    // Second 6-step spire before penultimate chasm.
+    stairsUp(rows, 232, 6);
+    platform(rows, 238, 6, 4); coinLine(rows, 2, 239, 4);
+    enemyAt(rows, 240, 4, 'g');
+    enemyAt(rows, 242, 4, 'k');
+    stairsDown(rows, 244, 6);
+
+    // Chasm bridge (254-262).
+    platform(rows, 255, 2, 8); coinLine(rows, 6, 255, 2);
+    platform(rows, 258, 3, 6); coinLine(rows, 4, 258, 3);
+
+    // Final pipe-and-staircase gauntlet.
+    pipe(rows, 268); coinArc(rows, 268, 5);
+    platform(rows, 272, 5, 6); coinLine(rows, 4, 272, 5);
+    enemyAt(rows, 274, 6, 'g');
+    pipe(rows, 280); coinArc(rows, 280, 5);
+    coinArc(rows, 287, 5);            // over final pit
+    coinLine(rows, 8, 292, 12);
+    block(rows, 296, '?'); block(rows, 298, '?'); block(rows, 300, '?');
+
+    // Ground patrols.
+    [10, 35, 56, 69, 77, 84, 98, 106, 114, 134, 141, 148, 155, 164, 184, 200, 210, 217, 229, 251, 265, 275, 283, 293, 304].forEach(function (c) { enemy(rows, c, 'g'); });
+    [55, 76, 86, 102, 118, 145, 163, 185, 205, 221, 252, 271, 302].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 312);
+    return toStrings(rows);
+  }
+
+  // ------------------------------------------------------------------
+  // LEVEL 7 -- "Obsidian Hearth Caldera"  (Calcifer-inspired molten
+  // amber forge: high-road / low-road dual paths, 4 wide multi-island
+  // lava chasms, 6-step basalt ramparts, and brisk shellcrab combos)
+  // ------------------------------------------------------------------
+  function buildLevel7() {
+    const W = 342;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [28, 30], [56, 65], [90, 93], [118, 127],
+      [154, 157], [184, 193], [220, 223], [248, 257], [284, 287], [304, 306],
+    ]);
+
+    coinLine(rows, 8, 6, 4);
+    block(rows, 11, 'P');             // early power-up
+
+    // Opening high-road / low-road ember ascent.
+    platform(rows, 15, 3, 8); coinLine(rows, 6, 15, 3);
+    platform(rows, 19, 3, 6); coinLine(rows, 4, 19, 3);
+    platform(rows, 23, 3, 4); coinLine(rows, 2, 23, 3);
+    enemyAt(rows, 20, 6, 'k');
+    coinArc(rows, 29, 5);             // over pit 1
+
+    // Basalt gate rampart (5 steps up, flat bastion at row 5, 5 steps down).
+    stairsUp(rows, 36, 5);
+    platform(rows, 41, 6, 5); coinLine(rows, 3, 42, 4);
+    enemyAt(rows, 43, 5, 'g');
+    enemyAt(rows, 45, 5, 'k');
+    stairsDown(rows, 47, 5);
+
+    // Wide caldera chasm 1 (56-65): 3 island hops.
+    platform(rows, 57, 2, 8); coinLine(rows, 6, 57, 2);
+    platform(rows, 60, 2, 6); coinLine(rows, 4, 60, 2);
+    platform(rows, 63, 2, 4); coinLine(rows, 2, 63, 2);
+
+    // Pipe & forge-bridge corridor.
+    pipe(rows, 70); coinArc(rows, 70, 5);
+    platform(rows, 73, 4, 6); coinLine(rows, 4, 73, 4);
+    enemyAt(rows, 75, 6, 'k');
+    pipe(rows, 79); coinArc(rows, 79, 5);
+    platform(rows, 82, 4, 4); coinLine(rows, 2, 82, 4);
+    enemyAt(rows, 84, 4, 'g');
+    coinArc(rows, 91, 5);             // over pit 3
+
+    // Long elevated dual-tier skybridge (low row 8, high row 4) with power-up #2.
+    block(rows, 98, 'P');
+    platform(rows, 102, 4, 8); coinLine(rows, 6, 102, 4);
+    platform(rows, 107, 4, 6); coinLine(rows, 4, 107, 4);
+    platform(rows, 111, 5, 4); coinLine(rows, 2, 111, 5);
+    platform(rows, 112, 4, 2); coinLine(rows, 1, 112, 4);
+    enemyAt(rows, 109, 6, 'g');
+    enemyAt(rows, 113, 4, 'k');
+
+    // Wide caldera chasm 2 (118-127): 3 staggered stone spans.
+    platform(rows, 119, 2, 8); coinLine(rows, 6, 119, 2);
+    platform(rows, 122, 2, 6); coinLine(rows, 4, 122, 2);
+    platform(rows, 125, 2, 8); coinLine(rows, 6, 125, 2);
+
+    // 6-step obsidian citadel tower (peak at row 4).
+    stairsUp(rows, 132, 6);
+    platform(rows, 138, 6, 4); coinLine(rows, 2, 139, 4);
+    enemyAt(rows, 140, 4, 'k');
+    enemyAt(rows, 142, 4, 'g');
+    stairsDown(rows, 144, 6);
+    coinArc(rows, 155, 5);            // over pit 5
+
+    // Forge treasure blocks & triple pipe sprint.
+    block(rows, 162, '?'); block(rows, 164, 'B'); block(rows, 166, '?');
+    pipe(rows, 170); coinArc(rows, 170, 5);
+    platform(rows, 173, 4, 6); coinLine(rows, 4, 173, 4);
+    pipe(rows, 179); coinArc(rows, 179, 5);
+
+    // Wide caldera chasm 3 (184-193): 3 ascending stepping stones.
+    platform(rows, 185, 2, 8); coinLine(rows, 6, 185, 2);
+    platform(rows, 188, 2, 6); coinLine(rows, 4, 188, 2);
+    platform(rows, 191, 2, 4); coinLine(rows, 2, 191, 2);
+
+    // Power-up #3 & high-altitude walkway.
+    block(rows, 198, 'P');
+    platform(rows, 202, 4, 8); coinLine(rows, 6, 202, 4);
+    platform(rows, 208, 5, 6); coinLine(rows, 4, 208, 5);
+    platform(rows, 214, 4, 4); coinLine(rows, 2, 214, 4);
+    enemyAt(rows, 210, 6, 'k');
+    enemyAt(rows, 216, 4, 'g');
+    coinArc(rows, 221, 5);            // over pit 7
+
+    // Twin 4-step ember buttresses.
+    stairsUp(rows, 228, 4);
+    platform(rows, 232, 5, 6); coinLine(rows, 4, 233, 3);
+    enemyAt(rows, 234, 6, 'k');
+    stairsDown(rows, 237, 4);
+
+    // Wide caldera chasm 4 (248-257).
+    platform(rows, 249, 2, 8); coinLine(rows, 6, 249, 2);
+    platform(rows, 252, 2, 6); coinLine(rows, 4, 252, 2);
+    platform(rows, 255, 2, 8); coinLine(rows, 6, 255, 2);
+
+    // Grand 6-step hearth rampart.
+    stairsUp(rows, 262, 6);
+    platform(rows, 268, 6, 4); coinLine(rows, 2, 269, 4);
+    enemyAt(rows, 270, 4, 'k');
+    enemyAt(rows, 272, 4, 'k');
+    stairsDown(rows, 274, 6);
+    coinArc(rows, 285, 5);            // over pit 9
+
+    // Penultimate pipe sprint & final pit.
+    pipe(rows, 293); coinArc(rows, 293, 5);
+    platform(rows, 297, 4, 6); coinLine(rows, 4, 297, 4);
+    coinArc(rows, 305, 5);            // over final pit
+    coinLine(rows, 8, 310, 12);
+    block(rows, 314, '?'); block(rows, 316, '?'); block(rows, 318, '?');
+
+    // Ground patrols.
+    [10, 33, 54, 68, 75, 86, 96, 105, 114, 130, 152, 160, 168, 175, 182, 196, 206, 212, 226, 243, 260, 282, 290, 299, 312, 322].forEach(function (c) { enemy(rows, c, 'g'); });
+    [34, 53, 74, 83, 100, 110, 129, 165, 176, 200, 217, 245, 259, 296, 320].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 328);
+    return toStrings(rows);
+  }
+
+  // ------------------------------------------------------------------
+  // LEVEL 8 -- "Celestial Crust Crown"  (grand starlit aurora finale:
+  // sweeping 4-tier sky highway, 4 wide multi-island chasms, twin 6-step
+  // crown spires, intense pipe gauntlet, and 6-step finale throne stairs)
+  // ------------------------------------------------------------------
+  function buildLevel8() {
+    const W = 360;
+    const rows = makeGrid(W);
+    ground(rows, [
+      [30, 32], [58, 67], [92, 95], [122, 132],
+      [158, 161], [190, 200], [228, 231], [258, 267], [296, 299], [322, 324],
+    ]);
+
+    coinLine(rows, 8, 6, 4);
+    block(rows, 11, 'P');             // power-up #1
+
+    // Opening 4-tier celestial ascent (8 -> 6 -> 4 -> 2).
+    platform(rows, 15, 3, 8); coinLine(rows, 6, 15, 3);
+    platform(rows, 19, 3, 6); coinLine(rows, 4, 19, 3);
+    platform(rows, 23, 3, 4); coinLine(rows, 2, 23, 3);
+    platform(rows, 27, 2, 2); coinLine(rows, 1, 27, 2);
+    enemyAt(rows, 20, 6, 'g');
+    enemyAt(rows, 24, 4, 'k');
+    coinArc(rows, 31, 5);             // over pit 1
+
+    // First 6-step crown spire (peak row 4).
+    stairsUp(rows, 38, 6);
+    platform(rows, 44, 6, 4); coinLine(rows, 2, 45, 4);
+    enemyAt(rows, 46, 4, 'k');
+    enemyAt(rows, 48, 4, 'g');
+    stairsDown(rows, 50, 6);
+
+    // Chasm 1 (58-67): 3 stepping stones climbing into the clouds.
+    platform(rows, 59, 2, 8); coinLine(rows, 6, 59, 2);
+    platform(rows, 62, 2, 6); coinLine(rows, 4, 62, 2);
+    platform(rows, 65, 2, 4); coinLine(rows, 2, 65, 2);
+
+    // Intense 3-pipe sky gauntlet with suspended brick bridges.
+    pipe(rows, 72); coinArc(rows, 72, 5);
+    platform(rows, 75, 3, 6); coinLine(rows, 4, 75, 3);
+    pipe(rows, 80); coinArc(rows, 80, 5);
+    platform(rows, 83, 3, 4); coinLine(rows, 2, 83, 3);
+    enemyAt(rows, 84, 4, 'k');
+    pipe(rows, 88); coinArc(rows, 88, 5);
+    coinArc(rows, 93, 5);             // over pit 3
+
+    // Power-up #2 & elevated crown terrace.
+    block(rows, 100, 'P');
+    platform(rows, 104, 4, 8); coinLine(rows, 6, 104, 4);
+    platform(rows, 109, 5, 6); coinLine(rows, 4, 109, 5);
+    platform(rows, 115, 5, 4); coinLine(rows, 2, 115, 5);
+    enemyAt(rows, 111, 6, 'k');
+    enemyAt(rows, 117, 4, 'g');
+
+    // Chasm 2 (122-132): 4-step aerial highway across 11-tile sky abyss!
+    platform(rows, 123, 2, 8); coinLine(rows, 6, 123, 2);
+    platform(rows, 126, 2, 6); coinLine(rows, 4, 126, 2);
+    platform(rows, 129, 2, 4); coinLine(rows, 2, 129, 2);
+
+    // Starlight block sanctuary & 5-step watchtower.
+    block(rows, 136, '?'); block(rows, 138, 'B'); block(rows, 140, '?');
+    stairsUp(rows, 143, 5);
+    platform(rows, 148, 4, 5); coinLine(rows, 3, 148, 4);
+    enemyAt(rows, 150, 5, 'k');
+    stairsDown(rows, 152, 5);
+    coinArc(rows, 159, 5);            // over pit 5
+
+    // Power-up #3 & dual-tier high sky-walk.
+    block(rows, 166, 'P');
+    platform(rows, 170, 4, 8); coinLine(rows, 6, 170, 4);
+    platform(rows, 175, 5, 6); coinLine(rows, 4, 175, 5);
+    platform(rows, 181, 6, 4); coinLine(rows, 2, 181, 6);
+    platform(rows, 183, 4, 2); coinLine(rows, 1, 183, 4);
+    enemyAt(rows, 177, 6, 'g');
+    enemyAt(rows, 183, 4, 'k');
+
+    // Chasm 3 (190-200): soaring 3-island bridge over the clouds.
+    platform(rows, 191, 2, 8); coinLine(rows, 6, 191, 2);
+    platform(rows, 194, 3, 6); coinLine(rows, 4, 194, 3);
+    platform(rows, 198, 2, 4); coinLine(rows, 2, 198, 2);
+
+    // Second 6-step crown spire with dual shellcrab defenders.
+    stairsUp(rows, 206, 6);
+    platform(rows, 212, 6, 4); coinLine(rows, 2, 213, 4);
+    enemyAt(rows, 214, 4, 'k');
+    enemyAt(rows, 216, 4, 'k');
+    stairsDown(rows, 218, 6);
+    coinArc(rows, 229, 5);            // over pit 7
+
+    // Power-up #4 & twin pipe citadel.
+    block(rows, 235, 'P');
+    pipe(rows, 239); coinArc(rows, 239, 5);
+    platform(rows, 243, 5, 6); coinLine(rows, 4, 243, 5);
+    enemyAt(rows, 245, 6, 'g');
+    pipe(rows, 250); coinArc(rows, 250, 5);
+    block(rows, 254, '?'); block(rows, 256, '?');
+
+    // Chasm 4 (258-267): final multi-island aerial span.
+    platform(rows, 259, 2, 8); coinLine(rows, 6, 259, 2);
+    platform(rows, 262, 2, 6); coinLine(rows, 4, 262, 2);
+    platform(rows, 265, 2, 8); coinLine(rows, 6, 265, 2);
+
+    // Pre-throne 5-step terrace & pipe.
+    stairsUp(rows, 272, 5);
+    platform(rows, 277, 5, 5); coinLine(rows, 3, 278, 3);
+    enemyAt(rows, 279, 5, 'k');
+    stairsDown(rows, 282, 5);
+    pipe(rows, 290); coinArc(rows, 290, 5);
+    coinArc(rows, 297, 5);            // over pit 9
+
+    // Grand Finale 6-step Celestial Throne Staircase!
+    stairsUp(rows, 303, 6);
+    platform(rows, 309, 5, 4); coinLine(rows, 2, 310, 3);
+    enemyAt(rows, 311, 4, 'k');
+    stairsDown(rows, 314, 6);
+    coinArc(rows, 323, 5);            // over final pit
+    coinLine(rows, 8, 328, 12);
+    block(rows, 332, '?'); block(rows, 334, '?'); block(rows, 336, '?');
+
+    // Ground patrols (avoiding pits, pipes, and staircases).
+    [10, 35, 69, 76, 85, 98, 106, 114, 134, 141, 164, 173, 180, 187, 203, 226, 237, 245, 253, 269, 288, 294, 301, 329, 339].forEach(function (c) { enemy(rows, c, 'g'); });
+    [36, 70, 84, 102, 118, 139, 168, 178, 188, 204, 225, 246, 270, 293, 338].forEach(function (c) { enemy(rows, c, 'k'); });
+
+    flag(rows, 346);
+    return toStrings(rows);
+  }
+
   function padRows(rows) {
     const width = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
     return rows.map(function (r) { return r.length < width ? r + ' '.repeat(width - r.length) : r; });
@@ -479,6 +939,7 @@ window.PB = window.PB || {};
     return {
       name: meta.name,
       act: meta.act,
+      timer: meta.timer || PB.TIMER_START,
       width: width,
       height: height,
       tiles: tiles,
@@ -490,9 +951,13 @@ window.PB = window.PB || {};
   }
 
   PB.levels = [
-    parseLevel(buildLevel1(), { name: 'Pepperoni Plains', act: 'Act I' }),
-    parseLevel(buildLevel2(), { name: 'Four Cheese Fortress', act: 'Act II' }),
-    parseLevel(buildLevel3(), { name: 'Basil Breeze Citadel', act: 'Act III' }),
-    parseLevel(buildLevel4(), { name: 'Starlight Oven Summit', act: 'Act IV' }),
+    parseLevel(buildLevel1(), { name: 'Pepperoni Plains', act: 'Act I', timer: 300 }),
+    parseLevel(buildLevel2(), { name: 'Four Cheese Fortress', act: 'Act II', timer: 300 }),
+    parseLevel(buildLevel3(), { name: 'Basil Breeze Citadel', act: 'Act III', timer: 310 }),
+    parseLevel(buildLevel4(), { name: 'Starlight Oven Summit', act: 'Act IV', timer: 320 }),
+    parseLevel(buildLevel5(), { name: 'Truffle Cloud Sanctuary', act: 'Act V', timer: 340 }),
+    parseLevel(buildLevel6(), { name: 'Margherita Aurora Spire', act: 'Act VI', timer: 360 }),
+    parseLevel(buildLevel7(), { name: 'Obsidian Hearth Caldera', act: 'Act VII', timer: 380 }),
+    parseLevel(buildLevel8(), { name: 'Celestial Crust Crown', act: 'Act VIII', timer: 400 }),
   ];
 })(window.PB);

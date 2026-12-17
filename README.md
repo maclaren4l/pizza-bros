@@ -10,7 +10,7 @@ Just double-click `index.html`, or serve the folder with any static HTTP server.
 
 ## Game
 
-- Four escalating 3D worlds: *Pepperoni Plains* (sunlit meadow), *Four Cheese Fortress* (golden-hour sky fortress), *Basil Breeze Citadel* (misty jade sky-sanctuary), and *Starlight Oven Summit* (starry night-sky finale)
+- Eight escalating 3D worlds: *Pepperoni Plains* (sunlit meadow), *Four Cheese Fortress* (golden-hour sky fortress), *Basil Breeze Citadel* (misty jade sky-sanctuary), *Starlight Oven Summit* (starry night-sky summit), *Truffle Cloud Sanctuary* (golden-dawn cloud terraces), *Margherita Aurora Spire* (northern-lights twilight spire), *Obsidian Hearth Caldera* (molten-amber hearth ramparts), and *Celestial Crust Crown* (starlit aurora finale)
 - Stomp woodland Mushroom Grunts, kick Shellcrab shells, collect golden coins
 - Carved mystery blocks hide coins and an enchanted extra pizza-slice power-up (complete with a baker's toque!)
 - Reach the billowing banner pole and cozy hillside pizzeria cottage before the timer runs out
