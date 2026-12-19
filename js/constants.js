@@ -41,6 +41,14 @@ window.PB = window.PB || {};
     SHELL_SPEED: 190,            // sliding shell horizontal speed
     ENEMY_WALK_SPEED: 32,        // default grunt/shellcrab walking speed
     INVINCIBLE_TIME: 1.5,        // seconds of flicker invincibility after a hit
+    TURBO_DURATION: 5.0,         // seconds turbo boost lasts when Shift is pressed
+    TURBO_SPEED: 230,            // max ground speed during turbo boost
+    TURBO_ACCEL_GROUND: 820,     // px/s^2 ground acceleration during turbo boost
+    TURBO_ACCEL_AIR: 640,        // px/s^2 air steering during turbo boost
+    TURBO_FRICTION: 420,         // px/s^2 slow-down with no input during turbo boost
+    TURBO_SKID_DECEL: 980,       // px/s^2 reversing direction deceleration during turbo boost
+    TURBO_JUMP_VELOCITY: -328,   // slightly higher jump velocity during turbo boost
+    TURBO_STOMP_BOUNCE: -255,    // slightly higher stomp bounce during turbo boost
   };
 
   // ---- Gameplay ---------------------------------------------------

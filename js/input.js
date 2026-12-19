@@ -11,6 +11,7 @@ window.PB = window.PB || {};
     down: ['ArrowDown', 'KeyS'],
     jump: ['KeyZ', 'Space', 'ArrowUp', 'KeyW'],
     run: ['KeyX', 'ShiftLeft', 'ShiftRight'],
+    turbo: ['ShiftLeft', 'ShiftRight'],
     pause: ['KeyP'],
     mute: ['KeyM'],
     restart: ['KeyR'],

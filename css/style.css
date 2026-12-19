@@ -129,6 +129,26 @@ html, body {
   line-height: 1.25;
 }
 
+.hud-turbo-pill {
+  min-width: 72px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.hud-turbo-pill.is-active {
+  background: rgba(255, 232, 166, 0.94);
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(201, 140, 36, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transform: scale(1.04);
+}
+
+.hud-turbo-pill.is-active .hud-label {
+  color: var(--terracotta-deep);
+}
+
+.hud-turbo-pill.is-active .hud-value {
+  color: var(--terracotta-deep);
+}
+
 .hud-plaque {
   display: flex;
   flex-direction: column;

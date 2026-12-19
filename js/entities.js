@@ -194,6 +194,8 @@ window.PB = window.PB || {};
       jumpHeld: false,
       invincibleTimer: 0,
       hurtInvincible: false,
+      turboTimer: 0,
+      turboActive: false,
       state: 'idle', // idle, walk, jump, skid
       animTimer: 0,
       animFrame: 0,
@@ -221,8 +223,27 @@ window.PB = window.PB || {};
     const jumpHeld = input.held.jump;
     const jumpPressed = input.pressed.jump;
 
-    const maxSpeed = running ? PHY.RUN_SPEED : PHY.WALK_SPEED;
-    const accel = p.onGround ? PHY.ACCEL_GROUND : PHY.ACCEL_AIR;
+    // Turbo boost (Shift): lasts TURBO_DURATION seconds with boosted physics.
+    let didTurbo = false;
+    if (input.pressed.turbo && p.turboTimer <= 0) {
+      p.turboTimer = PHY.TURBO_DURATION;
+      p.turboActive = true;
+      didTurbo = true;
+    }
+    if (p.turboTimer > 0) {
+      p.turboTimer = Math.max(0, p.turboTimer - dt);
+      if (p.turboTimer <= 0) p.turboActive = false;
+    }
+    const turbo = p.turboActive;
+
+    const baseMaxSpeed = running ? PHY.RUN_SPEED : PHY.WALK_SPEED;
+    const maxSpeed = turbo ? PHY.TURBO_SPEED : baseMaxSpeed;
+    const accel = p.onGround
+      ? (turbo ? PHY.TURBO_ACCEL_GROUND : PHY.ACCEL_GROUND)
+      : (turbo ? PHY.TURBO_ACCEL_AIR : PHY.ACCEL_AIR);
+    const skidDecel = turbo ? PHY.TURBO_SKID_DECEL : PHY.SKID_DECEL;
+    const friction = turbo ? PHY.TURBO_FRICTION : PHY.FRICTION;
+    const jumpVel = turbo ? PHY.TURBO_JUMP_VELOCITY : PHY.JUMP_VELOCITY;
 
     let moveDir = 0;
     if (left && !right) moveDir = -1;
@@ -233,15 +254,15 @@ window.PB = window.PB || {};
       const target = moveDir * maxSpeed;
       // Skid: on ground, moving opposite to input direction.
       if (p.onGround && p.vx !== 0 && Math.sign(p.vx) !== moveDir) {
-        p.vx += moveDir * PHY.SKID_DECEL * dt;
+        p.vx += moveDir * skidDecel * dt;
         if (Math.sign(p.vx) === moveDir) p.vx = 0;
       } else {
         if (p.vx < target) p.vx = Math.min(target, p.vx + accel * dt);
         else if (p.vx > target) p.vx = Math.max(target, p.vx - accel * dt);
       }
     } else if (p.onGround) {
-      if (p.vx > 0) p.vx = Math.max(0, p.vx - PHY.FRICTION * dt);
-      else if (p.vx < 0) p.vx = Math.min(0, p.vx + PHY.FRICTION * dt);
+      if (p.vx > 0) p.vx = Math.max(0, p.vx - friction * dt);
+      else if (p.vx < 0) p.vx = Math.min(0, p.vx + friction * dt);
     }
 
     // Jump buffering + coyote time.
@@ -253,7 +274,7 @@ window.PB = window.PB || {};
 
     let didJump = false;
     if (p.jumpBufferTimer > 0 && p.coyoteTimer > 0) {
-      p.vy = PHY.JUMP_VELOCITY;
+      p.vy = jumpVel;
       p.jumpBufferTimer = 0;
       p.coyoteTimer = 0;
       p.onGround = false;
@@ -299,7 +320,7 @@ window.PB = window.PB || {};
       p.state = 'idle';
     }
 
-    return { didJump: didJump, hitBlockAbove: res.hitBlockAbove };
+    return { didJump: didJump, didTurbo: didTurbo, hitBlockAbove: res.hitBlockAbove };
   }
 
   function hurtPlayer(p) {
@@ -319,7 +340,7 @@ window.PB = window.PB || {};
   }
 
   function bouncePlayer(p, en) {
-    p.vy = PHY.STOMP_BOUNCE;
+    p.vy = p.turboActive ? PHY.TURBO_STOMP_BOUNCE : PHY.STOMP_BOUNCE;
     p.onGround = false;
     if (en) en.bounceCooldown = PHY.STOMP_COOLDOWN;
   }

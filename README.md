@@ -6,7 +6,7 @@ A Studio Ghibli-inspired 3D Three.js browser platformer starring a hero with a p
 
 Just double-click `index.html`, or serve the folder with any static HTTP server.
 
-**Controls:** Arrows move+run · WASD move · Z/Space/Up jump (hold for higher) · Shift/X run · P pause · M mute · R restart level · Esc quit · Enter start/confirm
+**Controls:** Arrows move+run · WASD move · Z/Space/Up jump (hold for higher) · Shift turbo boost (5s) · X run · P pause · M mute · R restart level · Esc quit · Enter start/confirm
 
 ## Game
 

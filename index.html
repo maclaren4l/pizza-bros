@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Pizza Bros. — A Studio Ghibli-inspired 3D Three.js browser platformer across eight escalating worlds from sunlit meadows to celestial aurora spires.">
 <title>Pizza Bros. — 3D Meadow Adventure</title>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <main id="viewport">
@@ -35,6 +35,10 @@
       </div>
 
       <div class="hud-cluster hud-right">
+        <div class="hud-pill hud-turbo-pill" id="hud-turbo-pill" title="Press Shift for 5s Turbo Boost">
+          <span class="hud-label">Turbo</span>
+          <span class="hud-value" id="hud-turbo">SHIFT</span>
+        </div>
         <div class="hud-pill hud-time-pill">
           <span class="hud-label">Time</span>
           <span class="hud-value" id="hud-timer">300</span>
@@ -69,7 +73,7 @@
         <div class="title-actions">
           <button type="button" class="btn-primary" id="btn-start">Begin Adventure</button>
         </div>
-        <p class="title-hint">Press <kbd>Enter</kbd> to start &middot; Arrows / WASD to move &middot; <kbd>Space</kbd> / <kbd>Z</kbd> to jump</p>
+        <p class="title-hint">Press <kbd>Enter</kbd> to start &middot; Arrows / WASD to move &middot; <kbd>Shift</kbd> turbo (5s) &middot; <kbd>Space</kbd> / <kbd>Z</kbd> to jump</p>
       </div>
     </section>
 
@@ -116,7 +120,7 @@
     </section>
 
     <footer id="footer">
-      Arrows move+run &middot; WASD move &middot; Shift/X run &middot; Z/Space/Up jump &middot; P pause &middot; M mute &middot; R restart &middot; Esc quit
+      Arrows move+run &middot; WASD move &middot; Shift turbo (5s) &middot; X run &middot; Z/Space/Up jump &middot; P pause &middot; M mute &middot; R restart &middot; Esc quit
     </footer>
   </main>
 
@@ -137,14 +141,14 @@
   </div>
 
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/constants.js"></script>
-  <script src="js/input.js"></script>
+  <script src="js/constants.js?v=2"></script>
+  <script src="js/input.js?v=2"></script>
   <script src="js/audio.js?v=3"></script>
   <script src="js/level.js?v=4"></script>
-  <script src="js/entities.js?v=3"></script>
+  <script src="js/entities.js?v=4"></script>
   <script src="js/textures3d.js?v=3"></script>
-  <script src="js/renderer3d.js?v=4"></script>
-  <script src="js/game.js?v=4"></script>
+  <script src="js/renderer3d.js?v=5"></script>
+  <script src="js/game.js?v=5"></script>
   <script src="js/touch.js"></script>
   <script src="js/main.js"></script>
 </body>

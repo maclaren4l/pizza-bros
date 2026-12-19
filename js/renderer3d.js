@@ -1814,6 +1814,16 @@ window.PB = window.PB || {};
     this.shake(0.12, 0.14);
   };
 
+  Renderer3D.prototype.onTurbo = function (player) {
+    this.playerAnim.squashY = 0.85;
+    this.playerAnim.squashXZ = 1.18;
+    const wx = this.toX(player.x + player.w / 2);
+    const wy = this.toY(player.y + player.h / 2);
+    this.spawnBurst('sparkle', wx, wy, 12);
+    this.spawnBurst('dust', wx, this.toY(player.y + player.h) + 0.08, 6);
+    this.shake(0.10, 0.12);
+  };
+
   // =====================================================================
   // PER-FRAME SYNC & RENDER
   // =====================================================================
@@ -1918,7 +1928,15 @@ window.PB = window.PB || {};
     rig.bodyScale.scale.set(widthScale * anim.squashXZ, heightScale * anim.squashY, widthScale * anim.squashXZ);
 
     // Pose & limb animation.
-    const speedRatio = Math.min(1.6, Math.abs(p.vx) / PB.PHYSICS.WALK_SPEED);
+    const speedRatio = Math.min(p.turboActive ? 2.6 : 1.6, Math.abs(p.vx) / PB.PHYSICS.WALK_SPEED);
+    if (p.turboActive && !p.dead && !p.finished && Math.abs(p.vx) > 20) {
+      anim.stepDustTimer -= dt;
+      if (anim.stepDustTimer <= 0) {
+        anim.stepDustTimer = 0.055;
+        this.spawnBurst('sparkle', wx - p.facing * 0.28, feetY + 0.25, 1);
+        if (p.onGround) this.spawnBurst('dust', wx - p.facing * 0.22, feetY + 0.08, 1);
+      }
+    }
     if (p.dead) {
       rig.root.rotation.z += dt * 7.5;
       rig.leftArm.rotation.x = -2.4;
@@ -2262,18 +2280,20 @@ window.PB = window.PB || {};
 
       // Gentle look-ahead in facing direction, clamped cleanly within level bounds.
       const halfSpan = 8.8;
-      const lookAhead = p.facing * 1.35;
+      const turbo = !!p.turboActive;
+      const lookAhead = p.facing * (turbo ? 2.15 : 1.35);
       let focusX = px + lookAhead;
       focusX = Math.max(halfSpan, Math.min(focusX, Math.max(halfSpan, this.levelWidth - halfSpan)));
       const maxFocusY = Math.max(9.2, this.levelHeight - 2.4);
       const focusY = Math.max(4.6, Math.min(maxFocusY, py + 1.55));
 
-      const smoothX = Math.min(1, dt * 7.5);
+      const smoothX = Math.min(1, dt * (turbo ? 9.5 : 7.5));
       const smoothY = Math.min(1, dt * 4.5);
+      const targetZ = turbo ? 16.6 : 15.8;
 
       this.camPos.x += (focusX - this.camPos.x) * smoothX;
       this.camPos.y += ((focusY + 1.35) - this.camPos.y) * smoothY;
-      this.camPos.z += (15.8 - this.camPos.z) * Math.min(1, dt * 5);
+      this.camPos.z += (targetZ - this.camPos.z) * Math.min(1, dt * 5);
 
       this.camLook.x += (focusX - this.camLook.x) * smoothX;
       this.camLook.y += ((focusY - 0.15) - this.camLook.y) * smoothY;

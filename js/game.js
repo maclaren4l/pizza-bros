@@ -51,7 +51,7 @@ window.PB = window.PB || {};
 
     // Cached HUD DOM refs & last rendered values (dirty-checked for 60fps efficiency).
     this.ui = null;
-    this.lastUi = { state: null, score: -1, coins: -1, lives: -1, timer: -1, levelName: '', muted: null };
+    this.lastUi = { state: null, score: -1, coins: -1, lives: -1, timer: -1, turboText: '', turboActive: null, levelName: '', muted: null };
   }
 
   Game.prototype.init = function (stageEl) {
@@ -72,6 +72,8 @@ window.PB = window.PB || {};
       coins: byId('hud-coins'),
       lives: byId('hud-lives'),
       timer: byId('hud-timer'),
+      turboPill: byId('hud-turbo-pill'),
+      turboValue: byId('hud-turbo'),
       levelBadge: byId('hud-level'),
       levelAct: byId('hud-act'),
       muteBtn: byId('btn-mute'),
@@ -360,6 +362,11 @@ window.PB = window.PB || {};
     }
 
     const res = E.updatePlayer(p, this.level, dt, PB.input);
+    if (res.didTurbo) {
+      PB.audio.play('powerup');
+      this.popup('TURBO!', p.x, p.y - 6);
+      PB.renderer3d.onTurbo(p);
+    }
     if (res.didJump) {
       PB.audio.play('jump');
       PB.renderer3d.onJump(p);
@@ -707,6 +714,16 @@ window.PB = window.PB || {};
     if (last.timer !== ceilTime) {
       last.timer = ceilTime;
       if (ui.timer) ui.timer.textContent = String(ceilTime);
+    }
+    const turboActive = !!(this.player && this.player.turboActive && this.player.turboTimer > 0);
+    const turboText = turboActive ? (this.player.turboTimer.toFixed(1) + 's') : 'SHIFT';
+    if (last.turboText !== turboText) {
+      last.turboText = turboText;
+      if (ui.turboValue) ui.turboValue.textContent = turboText;
+    }
+    if (last.turboActive !== turboActive) {
+      last.turboActive = turboActive;
+      if (ui.turboPill) ui.turboPill.classList.toggle('is-active', turboActive);
     }
     const lvlName = this.level ? this.level.name : '';
     if (last.levelName !== lvlName) {
